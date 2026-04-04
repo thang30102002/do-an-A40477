@@ -1,30 +1,61 @@
-<head>
-    <link rel="stylesheet" href="public/assets/clients/css/why-book.css">
-</head>
-<body>
-    <div class="why-book">
-        <h2>Tại sao nên đặt chỗ với Traveloka?</h2>
-        <div class="row">
-            <div class="col">
-                <img src="https://ik.imagekit.io/tvlk/image/imageResource/2017/05/10/1494407528373-a0e2c450b5cfac244d687d6fa8f5dd98.png?tr=h-150,q-75,w-150" alt="">
-                <h3>Giá rẻ mỗi ngày với ưu đãi đặc biệt dành riêng cho ứng dụng</h3>
-                <p>Đặt phòng qua ứng dụng để nhận giá tốt nhất với các khuyến mãi tuyệt vời!</p>
-            </div>
-            <div class="col">
-                <img src="https://ik.imagekit.io/tvlk/image/imageResource/2017/05/10/1494407536280-ddcb70cab4907fa78468540ba722d25b.png?tr=h-150,q-75,w-150" alt="">
-                <h3>Phương thức thanh toán an toàn và linh hoạt</h3>
-                <p>Giao dịch trực tuyến an toàn với nhiều lựa chọn như thanh toán tại cửa hàng tiện lợi, chuyển khoản ngân hàng, thẻ tín dụng đến Internet Banking. Không tính phí giao dịch. </p>
-            </div>
-            <div class="col">
-                <img src="https://ik.imagekit.io/tvlk/image/imageResource/2017/05/10/1494407541562-61b4438f5439c253d872e70dd7633791.png?tr=h-150,q-75,w-150" alt="">
-                <h3>Hỗ trợ khách hàng 24/7</h3>
-                <p>Đội ngũ nhân viên hỗ trợ khách hàng luôn sẵn sàng giúp đỡ bạn trong từng bước của quá trình đặt vé</p>
-            </div>
-            <div class="col">
-                <img src="https://ik.imagekit.io/tvlk/image/imageResource/2017/05/10/1494407562736-ea624be44aec195feffac615d37ab492.png?tr=h-150,q-75,w-150" alt="">
-                <h3>Khách thực, đánh giá thực</h3>
-                <p>Hơn 10.000.000 đánh giá, bình chọn đã được xác thực từ du khách sẽ giúp bạn đưa ra lựa chọn đúng đắn.</p>
-            </div>
+<section class="hh-section py-5">
+    <div class="container">
+        <div class="text-center mb-5 animate-up">
+            <span class="section-tag">Giá trị của chúng tôi</span>
+            <h2 class="hh-section-title">Tại sao chọn Hotel Hive?</h2>
+            <p class="text-muted mx-auto" style="max-width: 600px;">Chúng tôi cam kết mang lại trải nghiệm đặt phòng mượt mà nhất với những lợi ích sau</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <?php
+            $features = [
+                ['icon' => 'fa-shield', 'title' => 'Thanh toán an toàn', 'desc' => 'Hỗ trợ đa dạng phương thức thanh toán với bảo mật tuyệt đối.'],
+                ['icon' => 'fa-tag', 'title' => 'Giá tốt nhất', 'desc' => 'Cam kết giá cạnh tranh nhất thị trường, hoàn tiền nếu tìm thấy giá rẻ hơn.'],
+                ['icon' => 'fa-headphones', 'title' => 'Hỗ trợ 24/7', 'desc' => 'Đội ngũ chăm sóc khách hàng luôn sẵn sàng giải đáp mọi thắc mắc.'],
+                ['icon' => 'fa-bolt', 'title' => 'Xác nhận tức thì', 'desc' => 'Nhận ngay mã đặt phòng điện tử qua email và ứng dụng chỉ sau vài giây.']
+            ];
+            foreach ($features as $f): ?>
+                <div class="col-md-6 col-lg-3">
+                    <div class="hh-feature-card p-5 text-center h-100 animate-up">
+                        <div class="feature-icon-box mb-4">
+                            <i class="fa <?= $f['icon'] ?> fs-3 text-primary"></i>
+                        </div>
+                        <h4 class="h5 mb-3 fw-bold"><?= $f['title'] ?></h4>
+                        <p class="text-muted mb-0 small"><?= $f['desc'] ?></p>
+                    </div>
+                </div>
+            <?php endforeach; ?>
         </div>
     </div>
-</body>
+</section>
+
+<style>
+.feature-icon-box {
+    width: 70px;
+    height: 70px;
+    background: rgba(37, 99, 235, 0.05);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    transition: all 0.3s;
+}
+.hh-feature-card {
+    background: #fff;
+    border-radius: 30px;
+    border: 1px solid rgba(0,0,0,0.03);
+    transition: all 0.3s;
+}
+.hh-feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    border-color: var(--hh-primary);
+}
+.hh-feature-card:hover .feature-icon-box {
+    background: var(--hh-primary);
+}
+.hh-feature-card:hover .feature-icon-box i {
+    color: #fff !important;
+}
+</style>

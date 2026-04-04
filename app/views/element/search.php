@@ -1,95 +1,69 @@
-<html>
-  <head>
-    <link href="public/assets/clients/css/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="public/assets/clients/css/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-  </head>
-  <body>
-    <div class="search_hotel">
-      <form method="post" >
-        <div class="form-group">
-          <label for="exampleInputEmail1">Thành phố, địa điểm hoặc tên khách sạn:</label>
-          <div class='form-input'>
-            <i class="fas fa-map-marker-alt"></i>
-            <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Nhập địa chỉ"></input>
-          </div>
-        
-        </div>
-        <div class='input-date'>
-          <div class="form-group chidel-input-date">
-            <label for="exampleInputPassword1">Nhận phòng:</label>
-            <input type="date" class="input_date_in form-control" id="input_in_date" aria-describedby="emailHelp">
-          </div>
-          <div class="form-group margin-left chidel-input-date">
-            
-            <label for="exampleInputPassword1">Số đêm:</label>
-            <select class="custom-select" id="select_number_night" onchange="displayValue()">
-              <?php
-                for($i=1;$i<=30;$i++){
-                  echo "<option value='".$i."'>".$i." đêm</option>";
-                }
-              ?>
-            </select>
-          </div>
-          <div class='form-group margin-left chidel-input-date'>
-            <label for="exampleInputPassword1">Trả phòng:</label>
-            <div id="result"></div>
-          </div>
-        </div>
-        <span>
-            Khách và phòng
-        </span><br/>
-        <div class="form-group form-input-quantity">
-          <div class='input-quantity'>
-            <label for="quantity_people">Người lớn:</label>
-            <input type="number" var="1" id="quantity_people" name="quantity_childel" min="1" max="30">
-          </div>
-          <div class='input-quantity'>
-            <label for="quantity_childel">Trẻ em:</label>
-            <input type="number" var="0" id="quantity_childel" name="quantity_childel" min="1" max="30">
-          </div>
-          <div class='input-quantity'>
-            <label for="quantity_childel">Phòng:</label>
-            <input type="number" var="1" id="quantity_room" name="quantity_childel" min="1" max="30">
-          </div>
-          <div class='input-quantity'>
-            
-            <button type="submit" class="btn btn-primary btn-search"><i class="fas fa-search"></i>Tìm phòng</button>
-          </div>
-        </div>
-        <div>
-          
-        </div>
-      
-        
-      </form>
+<div class="hh-search-wrap container animate-up" style="animation-delay: 0.4s">
+    <div class="hh-search-card-premium shadow-premium">
+        <form method="get" action="<?= htmlspecialchars(site_url('Home/index')) ?>" class="m-0 p-2">
+            <div class="row g-2 align-items-center">
+                <div class="col-lg-3">
+                    <div class="search-input-group p-3">
+                        <label class="small fw-700 text-uppercase text-hh-muted mb-2 d-block px-1">
+                            <i class="fa fa-calendar me-1 text-primary"></i> NHẬN PHÒNG
+                        </label>
+                        <input type="date" name="check_in" class="form-control border-0 bg-transparent p-1 fw-600" 
+                               value="<?= htmlspecialchars($_GET['check_in'] ?? date('Y-m-d')) ?>">
+                    </div>
+                </div>
+                <div class="col-lg-3 border-start-lg">
+                    <div class="search-input-group p-3">
+                        <label class="small fw-700 text-uppercase text-hh-muted mb-2 d-block px-1">
+                            <i class="fa fa-calendar-check-o me-1 text-primary"></i> TRẢ PHÒNG
+                        </label>
+                        <input type="date" name="check_out" class="form-control border-0 bg-transparent p-1 fw-600" 
+                               value="<?= htmlspecialchars($_GET['check_out'] ?? date('Y-m-d', strtotime('+1 day'))) ?>">
+                    </div>
+                </div>
+                <div class="col-lg-3 border-start-lg">
+                    <div class="search-input-group p-3">
+                        <label class="small fw-700 text-uppercase text-hh-muted mb-2 d-block px-1">
+                            <i class="fa fa-users me-1 text-primary"></i> KHÁCH
+                        </label>
+                        <select name="guests" class="form-select border-0 bg-transparent p-1 fw-600 shadow-none">
+                            <option value="1">1 Khách</option>
+                            <option value="2" selected>2 Khách</option>
+                            <option value="3">3 Khách</option>
+                            <option value="4">4+ Khách</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <button type="submit" class="btn btn-hh-primary w-100 py-4 shadow-sm rounded-4">
+                        <i class="fa fa-search me-2"></i> <span class="fw-bold">Kiểm tra giá</span>
+                    </button>
+                </div>
+            </div>
+        </form>
     </div>
+</div>
 
-            <script>
-              function displayValue() {
-                  // Lấy phần tử select
-                  var selectElement = document.getElementById("select_number_night");
-
-                  // Lấy giá trị của option đã chọn
-                var number_night = parseInt(selectElement.value); // Chuyển đổi giá trị thành số nguyên
-
-                  // lấy ngày đặt phòng
-                  var inputDateValue = document.getElementById("input_in_date").value;
-
-                var inputDate = new Date(inputDateValue); // Chuyển đổi giá trị thành đối tượng Date
-
-                  // Hiển thị giá trị
-                  inputDate.setDate(inputDate.getDate() + number_night);
-                var days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
-                var formattedDate_2 =   days[inputDate.getDay()] +" , " + ("0" + inputDate.getDate()).slice(-2) + " thg "+  ("0" + (inputDate.getMonth() + 1)).slice(-2) +" "+inputDate.getFullYear()
-                //console.log("Giá trị đã chọn: " + formattedDate_2);
-                document.getElementById("result").innerText = formattedDate_2;
-              }
-            </script>
-
-            <script src="./src/bootstrap-input-spinner.js"></script>
-            <script>
-                $("input[type='number']").inputSpinner()
-            </script>
-  </body>
-</html>
+<style>
+.hh-search-card-premium {
+    background: #fff;
+    border-radius: 24px;
+    padding: 10px;
+    margin-top: -60px;
+    position: relative;
+    z-index: 100;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+.search-input-group {
+    transition: all 0.3s;
+    border-radius: 16px;
+}
+.search-input-group:hover, .search-input-group:focus-within {
+    background: rgba(37, 99, 235, 0.03);
+}
+.border-start-lg {
+    border-left: 1px solid var(--hh-border);
+}
+@media (max-width: 991px) {
+    .border-start-lg { border-left: 0; border-top: 1px solid var(--hh-border); }
+}
+</style>

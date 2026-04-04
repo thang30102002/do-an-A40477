@@ -1,18 +1,22 @@
 <?php
     $this->render('blocks/header');
-   
     $this->render('element/background-header');
     $this->render('element/search');
-    $this->render('element/list-hotel-domestic',$this->data);
-    echo "<img class='img-asia' src='https://viettourist.com//resources/images/1257-cover-2024/du-lich-dong-nam-a.jpg'>";
-    $this->render('element/list-hotel-asia',$this->data);
-    $this->render('element/hotel-partner');
-    $this->render('element/pay-partner');
+
+    if (!empty($db_error ?? null)) {
+        echo '<div class="container mt-3 animate-up"><div class="alert alert-warning border-0 rounded-4 shadow-premium">' . htmlspecialchars($db_error) . '</div></div>';
+    }
+
+    if (!empty($hotel)) {
+        $this->render('element/hotel_intro', ['hotel' => $hotel, 'utilities' => $utilities ?? []]);
+        $this->render('element/room_list', ['rooms' => $rooms ?? []]);
+    }
+
     $this->render('element/why-book');
     $this->render('element/hot-location');
+    $this->render('element/hotel-partner');
+    $this->render('element/pay-partner');
     $this->render('blocks/footer');
-   
-    
 ?>
-    
-    
+</body>
+</html>

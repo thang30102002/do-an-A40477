@@ -1,0 +1,34 @@
+[
+    {
+        "name": "Hà Nội",
+        "wards": ["Hoàn Kiếm", "Ba Đình", "Tây Hồ", "Đống Đa", "Hai Bà Trưng", "Hoàng Mai", "Thanh Xuân", "Long Biên", "Cầu Giấy"]
+    },
+    {
+        "name": "Đà Nẵng",
+        "wards": ["Hải Châu", "Thanh Khê", "Sơn Trà", "Ngũ Hành Sơn", "Liên Chiểu", "Cẩm Lệ", "Hòa Vang"]
+    },
+    {
+        "name": "Hồ Chí Minh",
+        "wards": ["Quận 1", "Quận 3", "Quận 5", "Quận 10", "Tân Bình", "Phú Nhuận", "Bình Thạnh", "Thủ Đức", "Gò Vấp"]
+    },
+    {
+        "name": "Đà Lạt",
+        "wards": ["Phường 1", "Phường 2", "Phường 3", "Phường 5", "Phường 10", "Xã Xuân Trường", "Xã Tà Nung"]
+    },
+    {
+        "name": "Nha Trang",
+        "wards": ["Vĩnh Hòa", "Vĩnh Hải", "Lộc Thọ", "Phước Tiến", "Vạn Thạnh", "Vĩnh Nguyên"]
+    },
+    {
+        "name": "Hạ Long",
+        "wards": ["Bãi Cháy", "Hồng Gai", "Tuần Châu", "Hòn Gai", "Cao Xanh"]
+    },
+    {
+        "name": "Phú Quốc",
+        "wards": ["Dương Đông", "An Thới", "Hàm Ninh", "Dương Tơ", "Cửa Cạn", "Gành Dầu"]
+    },
+    {
+        "name": "Sapa",
+        "wards": ["Phường Sa Pa", "Phường Hàm Rồng", "Phường Phan Si Păng", "Xã Tả Phìn", "Xã Mường Hoa"]
+    }
+]
